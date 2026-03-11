@@ -1,0 +1,79 @@
+import { useState } from "react";
+
+function App() {
+  const [gifts, setGifts] = useState([]);
+  const [name, setName] = useState("");
+  const [price, setPrice] = useState("");
+  const [note, setNote] = useState("");
+
+  const addGift = (e) => {
+    e.preventDefault();
+
+    const newGift = {
+      id: Date.now(),
+      name,
+      price,
+      note,
+    };
+
+    setGifts([...gifts, newGift]);
+
+    setName("");
+    setPrice("");
+    setNote("");
+  };
+
+  return (
+    <div style={{ padding: "40px", fontFamily: "Arial" }}>
+      <h1>💝 Wishlist cho em yêu</h1>
+
+      <form onSubmit={addGift} style={{ marginBottom: "30px" }}>
+        <div>
+          <input
+            placeholder="Tên món quà"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            required
+          />
+        </div>
+
+        <div>
+          <input
+            placeholder="Giá tiền"
+            value={price}
+            onChange={(e) => setPrice(e.target.value)}
+          />
+        </div>
+
+        <div>
+          <textarea
+            placeholder="Ghi chú"
+            value={note}
+            onChange={(e) => setNote(e.target.value)}
+          />
+        </div>
+
+        <button type="submit">Thêm vào wishlist</button>
+      </form>
+
+      <h2>Danh sách quà</h2>
+
+      {gifts.map((gift) => (
+        <div
+          key={gift.id}
+          style={{
+            border: "1px solid #ddd",
+            padding: "10px",
+            marginBottom: "10px",
+          }}
+        >
+          <h3>{gift.name}</h3>
+          <p>💰 {gift.price}</p>
+          <p>{gift.note}</p>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export default App;
